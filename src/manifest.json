@@ -1,0 +1,57 @@
+{
+  "manifest_version": 3,
+  "name": "Downloader for LinkedIn",
+  "version": "4.0.3",
+  "description": "Download LinkedIn feed/post videos, images, and post text from visible content.",
+  "permissions": [
+    "downloads",
+    "activeTab",
+    "storage",
+    "tabs",
+    "scripting",
+    "notifications"
+  ],
+  "host_permissions": [
+    "https://api.github.com/*",
+    "https://auth.serp.co/*",
+    "https://linkedin.com/*",
+    "https://*.linkedin.com/*",
+    "https://media.licdn.com/*",
+    "https://*.media.licdn.com/*",
+    "https://dms.licdn.com/*",
+    "https://*.dms.licdn.com/*"
+  ],
+  "background": {
+    "service_worker": "background-enhanced.js",
+    "type": "module"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://linkedin.com/*",
+        "https://*.linkedin.com/*"
+      ],
+      "js": [
+        "serp-bundles/content-1.bundle.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    },
+    "default_title": "Downloader for LinkedIn"
+  },
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self'; object-src 'self';"
+  }
+}
